@@ -4,11 +4,11 @@
   "package": "com.alphastar.mobile",
   "version": "1.0.99",
   "versionCode": 100,
-  "filename": "Alphastar-1.0.99-build100-google-agreement.apk",
-  "url": "https://github.com/sambal01/alphastar-web/releases/download/mobile-v1.0.99/Alphastar-1.0.99-build100-google-agreement.apk",
-  "sizeBytes": 100309093,
-  "sha256": "94fdfc1170d39c0edb91057143592b4bfc7cc5ee926fee9ad6db57124e02cf49",
+  "filename": "Alphastar-1.0.99-build100-patient-details.apk",
+  "url": "https://github.com/sambal01/alphastar-web/releases/download/mobile-v1.0.99/Alphastar-1.0.99-build100-patient-details.apk",
+  "sizeBytes": 100307433,
+  "sha256": "fa556952627a392eb34288434050c1fb41d25dbd15552db86e1d96d4ce4ecbd1",
   "signingCertificateSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
   "testingBuild": true,
-  "note": "Google sign-in shows the agreement after account selection. Create Account keeps the inline agreement above Send OTP."
+  "note": "New Google patients accept the Terms and Conditions and acknowledge the Privacy Policy on Complete your patient details before PIN setup."
 }
