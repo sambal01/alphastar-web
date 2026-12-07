@@ -4,11 +4,11 @@
   "package": "com.alphastar.mobile",
   "version": "1.0.99",
   "versionCode": 100,
-  "filename": "Alphastar-1.0.99-build100.apk",
-  "url": "https://github.com/sambal01/alphastar-web/releases/download/mobile-v1.0.99/Alphastar-1.0.99-build100.apk",
-  "sizeBytes": 100299937,
-  "sha256": "91a07ee70e4ae28e8734a64dba1429d9822d7b6b409f6231f34750c4a19c82cc",
+  "filename": "Alphastar-1.0.99-build100-privacy-agreement.apk",
+  "url": "https://github.com/sambal01/alphastar-web/releases/download/mobile-v1.0.99/Alphastar-1.0.99-build100-privacy-agreement.apk",
+  "sizeBytes": 100306077,
+  "sha256": "ce238ac5d6d2123f32fc3db4d96c20ff3199f85a3081e5cb2ac7ec15d8d20cc3",
   "signingCertificateSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
   "testingBuild": true,
-  "note": "Authenticator setup and turn-off now have clearer password instructions and a show or hide password button."
+  "note": "Create Account and Continue with Google require acknowledgement of the Privacy Policy and agreement to the Terms and Conditions."
 }
