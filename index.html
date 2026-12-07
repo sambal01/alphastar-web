@@ -37,8 +37,105 @@
   <link rel="stylesheet" href="assets/css/clinic-assistant.css?v=20261128-chat" />
   <link rel="stylesheet" href="assets/css/site-language.css?v=20261012-6" />
   <link rel="stylesheet" href="assets/css/mobile-chrome.css?v=20261103-2" />
+  <style>
+    .site-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 12000;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #e4f7f2;
+      color: #18554a;
+      font: 600 0.875rem / 1.5 system-ui, sans-serif;
+      text-align: center;
+    }
+    .site-intro[hidden] { display: none; }
+    .site-intro-content {
+      display: grid;
+      justify-items: center;
+      gap: 16px;
+      width: min(100%, 180px);
+    }
+    .site-intro-logo {
+      display: block;
+      width: clamp(80px, 22vw, 108px);
+      height: auto;
+      border-radius: 50%;
+    }
+    .site-intro-track {
+      position: relative;
+      width: 100%;
+      height: 4px;
+      overflow: hidden;
+      border-radius: 4px;
+      background: #bddfd7;
+    }
+    .site-intro-track::after {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 42%;
+      border-radius: inherit;
+      background: #0f766e;
+      content: "";
+      animation: site-intro-progress 1050ms ease-in-out infinite;
+    }
+    @keyframes site-intro-progress {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(240%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .site-intro-track::after { animation: none; }
+    }
+  </style>
 </head>
 <body>
+  <div class="site-intro" id="site-intro" role="status" hidden>
+    <div class="site-intro-content">
+      <img class="site-intro-logo" src="assets/images/alphastarlogo.png" alt="AlphaStar Laboratory" width="200" height="200" decoding="async" />
+      <span class="site-intro-track" aria-hidden="true"></span>
+      <span class="site-intro-label">Loading…</span>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const intro = document.getElementById('site-intro');
+      try {
+        if (localStorage.getItem('alphastar_site_language_v1') === 'tl') {
+          intro.lang = 'tl';
+          intro.querySelector('.site-intro-label').textContent = 'Naglo-load…';
+        }
+      } catch { /* The default label also works when storage is blocked. */ }
+
+      const startedAt = performance.now();
+      const minimumDuration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450;
+      let readyTimer;
+      const fallback = setTimeout(dismiss, 2500);
+
+      function dismiss() {
+        intro.hidden = true;
+        clearTimeout(fallback);
+        clearTimeout(readyTimer);
+        document.removeEventListener('DOMContentLoaded', onReady);
+        document.removeEventListener('focusin', dismiss);
+        window.removeEventListener('pagehide', dismiss);
+      }
+
+      function onReady() {
+        const remaining = Math.max(0, minimumDuration - (performance.now() - startedAt));
+        readyTimer = setTimeout(dismiss, remaining);
+      }
+
+      intro.hidden = false;
+      document.addEventListener('focusin', dismiss, { once: true });
+      window.addEventListener('pagehide', dismiss, { once: true });
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', onReady, { once: true });
+      } else {
+        onReady();
+      }
+    })();
+  </script>
   <nav id="navbar">
     <div class="navbar-topbar">
       <div class="container topbar-inner" id="clinic-info" role="region" aria-label="Clinic information">
