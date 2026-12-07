@@ -4,11 +4,11 @@
   "package": "com.alphastar.mobile",
   "version": "1.0.99",
   "versionCode": 100,
-  "filename": "Alphastar-1.0.99-build100-centered-login.apk",
-  "url": "https://github.com/sambal01/alphastar-web/releases/download/mobile-v1.0.99/Alphastar-1.0.99-build100-centered-login.apk",
-  "sizeBytes": 100306633,
-  "sha256": "d8ce7aa8d13101f2b95ac9965d76c8a6b8a0fec77d3402e22743bdf50a288fa1",
+  "filename": "Alphastar-1.0.99-build100-google-agreement.apk",
+  "url": "https://github.com/sambal01/alphastar-web/releases/download/mobile-v1.0.99/Alphastar-1.0.99-build100-google-agreement.apk",
+  "sizeBytes": 100309093,
+  "sha256": "94fdfc1170d39c0edb91057143592b4bfc7cc5ee926fee9ad6db57124e02cf49",
   "signingCertificateSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
   "testingBuild": true,
-  "note": "The login screen is centered and Continue with Google uses the top loading bar. The Privacy Policy and Terms and Conditions links are inline."
+  "note": "Google sign-in shows the agreement after account selection. Create Account keeps the inline agreement above Send OTP."
 }
