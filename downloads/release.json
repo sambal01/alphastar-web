@@ -4,11 +4,11 @@
   "package": "com.alphastar.mobile",
   "version": "1.0.99",
   "versionCode": 100,
-  "filename": "Alphastar-1.0.99-build100-signup-recovery.apk",
-  "url": "https://github.com/sambal01/alphastar-web/releases/download/mobile-v1.0.99/Alphastar-1.0.99-build100-signup-recovery.apk",
-  "sizeBytes": 100308517,
-  "sha256": "ae7b0db90192839f27e378d072584ee464828bb2974fa8c9f83fc2c83918f758",
+  "filename": "Alphastar-1.0.99-build100-signup-columns.apk",
+  "url": "https://github.com/sambal01/alphastar-web/releases/download/mobile-v1.0.99/Alphastar-1.0.99-build100-signup-columns.apk",
+  "sizeBytes": 100309733,
+  "sha256": "f83f88690b57de108fff22b1c965c5942eb2e2f28515d59e142cfa9bbe0378a4",
   "signingCertificateSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
   "testingBuild": true,
-  "note": "After PIN confirmation, an existing account returns to Login with the email filled in. A verified Google-only account receives Google sign-in guidance before PIN setup."
+  "note": "Create Account shows At least one special character and Passwords match in a right-hand column. The build also includes the signup recovery update."
 }
