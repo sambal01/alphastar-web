@@ -31,8 +31,8 @@ let browser;
     assert.doesNotMatch(html, /Terms of Service|Sitemap|data-coming-soon/);
     if (file !== 'index.html') {
       assert.doesNotMatch(html, /tawk\.?to|agent support|session storage to resume/i, `${file}: obsolete chat provider and guest recovery wording removed`);
-      assert.match(html, /datetime="2026-11-16"/);
-      assert.match(html, /legal-translations\.js\?v=20261116-legal/);
+      assert.match(html, /datetime="2026-11-17"/);
+      assert.match(html, /legal-translations\.js\?v=20261117-legal/);
     }
     if (file !== 'index.html') assert.doesNotMatch(html, /legal-eyebrow|legal\.eyebrow|Alphastar Mobile &amp; Website/, `${file}: extra label is removed`);
     for (const [, css] of html.matchAll(/href="(assets\/css\/[^"?]+)(?:\?[^\"]*)?"/g)) postcss.parse(await fs.readFile(path.join(root, css), 'utf8'), { from: css });
@@ -111,6 +111,7 @@ let browser;
             clippedParagraph: [...document.querySelectorAll('.legal-section p, .legal-section li')].some(node => node.scrollWidth > node.clientWidth + 1),
             titleFits, titleLines,
             titleText: document.querySelector('#legal-title').textContent,
+            titleStyle: { size: getComputedStyle(document.querySelector('#legal-title')).fontSize, weight: getComputedStyle(document.querySelector('#legal-title')).fontWeight, transform: getComputedStyle(document.querySelector('#legal-title')).textTransform, color: getComputedStyle(document.querySelector('#legal-title')).color, height: getComputedStyle(document.querySelector('#legal-title')).lineHeight },
             titleSpansInline: [...document.querySelectorAll('#legal-title span')].every(node => getComputedStyle(node).display === 'inline'),
             eyebrowCount: document.querySelectorAll('.legal-eyebrow, [data-i18n="legal.eyebrow"]').length,
             logoFits: logo.right <= title.left + 1,
@@ -127,6 +128,7 @@ let browser;
         const scope = `${kind}/${width}/${language}`;
         assert.ok(!metrics.overflow && !metrics.clippedParagraph && metrics.titleFits && metrics.logoFits, `${scope}: no clipping/overlap (${JSON.stringify(metrics)})`);
         assert.equal(metrics.eyebrowCount, 0, `${scope}: no extra label above the heading`);
+        assert.deepEqual(metrics.titleStyle, { size: '20px', weight: '500', transform: 'uppercase', color: 'rgb(15, 118, 110)', height: '28px' }, `${scope}: same title style as mobile Personal Information`);
         assert.ok(metrics.titleSpansInline, `${scope}: brand and document title are not forced onto separate lines`);
         assert.equal(metrics.titleText, `Alphastar ${language === 'en' ? (kind === 'privacy' ? 'Privacy Policy' : 'Terms and Conditions') : (kind === 'privacy' ? 'Privacy ng Datos' : 'Mga Tuntunin at Kondisyon')}`, `${scope}: heading has a space between brand and title`);
         if (width >= 1440) assert.equal(metrics.titleLines, 1, `${scope}: desktop title stays on one line`);

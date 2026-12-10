@@ -144,10 +144,10 @@ for (const [kind, notice] of Object.entries(notices)) {
   <link rel="icon" type="image/png" href="assets/images/alphastarlogo.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Poppins:wght@600&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Poppins:wght@500;600&amp;display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="assets/css/main.css"/>
   <link rel="stylesheet" href="assets/css/site-language.css?v=20261012-6"/>
-  <link rel="stylesheet" href="assets/css/legal.css?v=20261012-2"/>
+  <link rel="stylesheet" href="assets/css/legal.css?v=20261117-1"/>
 </head>
 <body class="legal-page" data-legal-notice="${kind}">
   <a href="#legal-document" class="legal-skip-link">${common('skip')}</a>

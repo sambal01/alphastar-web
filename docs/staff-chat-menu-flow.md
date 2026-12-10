@@ -7,3 +7,7 @@ End conversation shows the circular S typing indicator before the support system
 The feedback question is initially scrolled into view. Feedback controls remain inside the message scroller, not a modal or separate page. Mobile chat follows the same flow and renames its help menu option to Security Settings. Updated static-asset cache keys and Android 1.0.85/build 86 metadata are included in the release.
 
 Browser checks use only synthetic local API responses and block external support requests. APK verification and website publication are separate release gates. No backend/rules deployment or patient-data change is included.
+
+## Local follow-up after 1.0.85/build 86 (not yet published)
+
+Back now opens Talk to Staff Support without a generic Did this help prompt and without ending the conversation. End displays Did this help? inline after system typing. A Like/Dislike tap submits once, with any existing optional comment, and returns to the main menu only after the server confirms ending. Failure keeps feedback retryable. Continue and optional comment-only/blank endings remain available. The existing 1.0.85 APK/live deployment does not contain this follow-up yet.

@@ -53,6 +53,15 @@ const root=path.resolve(process.env.ALPHASTAR_SITE_TEST_ROOT||path.join(__dirnam
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const origin='http://127.0.0.1:'+server.address().port;
   browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
   const context=await browser.newContext({viewport:{width:393,height:900},reducedMotion:'reduce'});
+  const clinicClockOffset=Date.parse('2026-11-10T02:00:00Z')-Date.now();
+  const clinicNow=()=>Date.now()+clinicClockOffset;
+  await context.addInitScript(offset=>{
+    const RealDate=Date;
+    window.Date=class extends RealDate {
+      constructor(...args){super(...(args.length?args:[RealDate.now()+offset]));}
+      static now(){return RealDate.now()+offset;}
+    };
+  },clinicClockOffset);
   await context.route('https://**/*',async route=>{
     const url=new URL(route.request().url());if(url.origin===origin)return route.continue();
     if(/tawk/.test(url.hostname))unexpected.push(url.hostname);
@@ -105,15 +114,15 @@ const root=path.resolve(process.env.ALPHASTAR_SITE_TEST_ROOT||path.join(__dirnam
   assert.equal(await page.locator('.native-chat-composer textarea').inputValue(),'Draft remains while staff connect');
   assert.equal(await page.locator('.native-chat-log strong').getByText('Synthetic',{exact:true}).count(),3);
   assert.ok(await page.locator('.native-chat-message.is-mine .native-chat-avatar').getByText('Me',{exact:true}).count()>=1);
-  chat.conversation.connectedName='Fredilito';chat.conversation.connectedAvatar='initials';chat.conversation.connectedInitials='FS';chat.conversation.typing={staff:{expiresAt:Date.now()+8000}};
+  chat.conversation.connectedName='Fredilito';chat.conversation.connectedAvatar='initials';chat.conversation.connectedInitials='FS';chat.conversation.typing={staff:{expiresAt:clinicNow()+8000}};
   await page.getByText('Fredilito is typing…',{exact:true}).waitFor({timeout:7000});
   const inputNode=await page.locator('.native-chat-composer textarea').evaluate(field=>{window.__savedComposer=field;return true;});assert.equal(inputNode,true);
   chat.conversation.typing={};await page.waitForFunction(()=>document.querySelector('.native-chat-typing').hidden);
   assert.equal(await page.locator('.native-chat-composer textarea').evaluate(field=>field===window.__savedComposer),true);
-  chat.conversation.messages.push({id:crypto.randomBytes(32).toString('hex'),sender:'staff',name:'Fredilito',initials:'FS',avatar:'initials',text:'Account identity reply',time:new Date().toISOString()});
+  chat.conversation.messages.push({id:crypto.randomBytes(32).toString('hex'),sender:'staff',name:'Fredilito',initials:'FS',avatar:'initials',text:'Account identity reply',time:new Date(clinicNow()).toISOString()});
   await page.getByText('Account identity reply',{exact:true}).waitFor({timeout:7000});assert.equal(await page.getByText('Just now',{exact:true}).count(),1);
   assert.equal(await page.locator('.native-chat-message .native-chat-avatar').getByText('FS',{exact:true}).count(),1);
-  chat.conversation.messages.push({id:crypto.randomBytes(32).toString('hex'),sender:'staff',name:'Alphastar Staff',avatar:'clinic',text:'Clinic identity reply',time:new Date(Date.now()-61000).toISOString()});
+  chat.conversation.messages.push({id:crypto.randomBytes(32).toString('hex'),sender:'staff',name:'Alphastar Staff',avatar:'clinic',text:'Clinic identity reply',time:new Date(clinicNow()-61000).toISOString()});
   await page.getByText('Clinic identity reply',{exact:true}).waitFor({timeout:7000});assert.equal(await page.getByText('1 minute ago',{exact:true}).count(),1);
   assert.equal(await page.locator('.native-chat-message .native-chat-avatar img').count(),1);
   assert.ok(await page.locator('.native-chat-log .native-chat-avatar').getByText('S',{exact:true}).count()>=1);
@@ -121,7 +130,7 @@ const root=path.resolve(process.env.ALPHASTAR_SITE_TEST_ROOT||path.join(__dirnam
   assert.ok(requests.some(row=>row.path.endsWith('/typing')&&row.body.isTyping===true));assert.ok(requests.some(row=>row.path.endsWith('/typing')&&row.body.isTyping===false));
   assert.equal(await page.locator('.native-chat-log strong img').count(),0);
   for(let i=0;i<24;i++)add(chat,'staff','Synthetic earlier message '+i+' for scrolling through a longer conversation.','Synthetic Staff');
-  chat.conversation.connectedName='Fredilito';chat.conversation.connectedAvatar='initials';chat.conversation.connectedInitials='FS';chat.conversation.typing={staff:{expiresAt:Date.now()+60000}};
+  chat.conversation.connectedName='Fredilito';chat.conversation.connectedAvatar='initials';chat.conversation.connectedInitials='FS';chat.conversation.typing={staff:{expiresAt:clinicNow()+60000}};
   await page.getByText('Fredilito is typing…',{exact:true}).waitFor({timeout:7000});
   await page.waitForFunction(()=>document.querySelectorAll('.native-chat-message').length>24);
   assert.equal(await page.evaluate(()=>{
@@ -154,9 +163,10 @@ const root=path.resolve(process.env.ALPHASTAR_SITE_TEST_ROOT||path.join(__dirnam
   await page.locator('.native-staff-chat > header').getByRole('button',{name:'Back',exact:true}).click();
   assert.equal(chat.conversation.status,'connected');assert.equal(await page.locator('.native-staff-chat').isVisible(),false);
   assert.equal(await page.locator('#clinic-chat-topics').getByRole('button',{name:'Security Settings',exact:true}).count(),0);
-  assert.equal(await page.locator('#clinic-chat-topics > button').count(),6);
+  assert.equal(await page.locator('#clinic-chat-topics').getByRole('button',{name:'Chat with staff',exact:true}).count(),1);
+  assert.equal(await page.locator('#clinic-chat-messages > .clinic-chat-message:last-child').count(),1);
+  assert.equal(await page.locator('#clinic-chat-messages > .clinic-chat-message:last-child .clinic-chat-feedback').count(),0,'Back opens Staff Support without Did this help');
   for(const width of [320,393,1366]){await page.setViewportSize({width,height:width===1366?768:740});assert.equal(await page.evaluate(()=>document.querySelector('#fab-menu').scrollWidth<=document.querySelector('#fab-menu').clientWidth+1),true);await page.screenshot({path:path.join(root,'test-results/native-chat','menu-return-'+width+'.png')});}
-  await page.locator('#clinic-chat-topics').getByRole('button',{name:'Talk to Staff Support',exact:true}).click();
   await page.locator('#clinic-chat-topics').getByRole('button',{name:'Chat with staff',exact:true}).click();
   assert.equal(await page.locator('.native-chat-typing').isVisible(),true);
   await page.locator('.native-chat-composer textarea:enabled').waitFor();
@@ -169,7 +179,7 @@ const root=path.resolve(process.env.ALPHASTAR_SITE_TEST_ROOT||path.join(__dirnam
   assert.equal(await page.locator('.native-chat-typing').isVisible(),true);
   assert.equal(await page.locator('.native-chat-composer textarea').isVisible(),true);
   assert.equal(await page.locator('.native-chat-composer textarea').inputValue(),'Draft remains while staff connect');
-  await page.getByText('Was our staff helpful?',{exact:true}).waitFor();
+  await page.getByText('Did this help?',{exact:true}).waitFor();
   assert.equal(await page.evaluate(()=>{const prompt=document.querySelector('.native-chat-feedback .native-chat-message').getBoundingClientRect(),log=document.querySelector('.native-chat-log').getBoundingClientRect();return prompt.top>=log.top-1&&prompt.top<log.bottom;}),true,'The system feedback question starts in view');
   assert.equal(await page.locator('.native-chat-log').isVisible(),true);
   assert.equal(await page.locator('.native-chat-composer textarea').isDisabled(),true);
@@ -178,10 +188,9 @@ const root=path.resolve(process.env.ALPHASTAR_SITE_TEST_ROOT||path.join(__dirnam
   assert.equal(await page.locator('.native-chat-composer textarea').inputValue(),'Draft remains while staff connect');
   await page.locator('.native-chat-composer textarea:enabled').waitFor();
   await page.locator('.native-staff-chat > header').getByRole('button',{name:'End conversation',exact:true}).click();
-  await page.getByText('Was our staff helpful?',{exact:true}).waitFor();
+  await page.getByText('Did this help?',{exact:true}).waitFor();
   const submitFeedback=page.getByRole('button',{name:'Submit feedback',exact:true});assert.equal(await page.getByRole('button',{name:'End conversation',exact:true}).isEnabled(),true);
   const beforeSelection=requests.filter(row=>row.path.endsWith('/end')).length;
-  await page.getByRole('button',{name:'Like',exact:true}).click();
   await page.getByRole('textbox',{name:'Feedback comment',exact:true}).fill('  Synthetic helpful support  ');
   await page.getByRole('textbox',{name:'Feedback comment',exact:true}).evaluate(field=>{window.__savedFeedbackField=field;});
   await page.waitForTimeout(2200);
@@ -189,11 +198,11 @@ const root=path.resolve(process.env.ALPHASTAR_SITE_TEST_ROOT||path.join(__dirnam
   assert.equal(requests.filter(row=>row.path.endsWith('/end')).length,beforeSelection);assert.equal(chat.conversation.status,'connected');
   for(const width of [320,393,1366]){await page.setViewportSize({width,height:width===1366?768:740});assert.equal(await page.evaluate(()=>{const box=document.querySelector('#fab-menu'),[a,b]=[...document.querySelectorAll('.native-chat-rating button')].map(node=>node.getBoundingClientRect());return box.scrollWidth<=box.clientWidth+1&&a.width>80&&Math.abs(a.width-b.width)<1&&Math.abs(a.height-b.height)<1&&b.right<=innerWidth;}),true);await page.screenshot({path:path.join(root,'test-results/native-chat','feedback-'+width+'.png')});}
   for(const labels of [['Like','Dislike'],['Continue conversation','Submit feedback']]){const boxes=await Promise.all(labels.map(name=>page.getByRole('button',{name,exact:true}).boundingBox()));assert.ok(Math.abs(boxes[0].width-boxes[1].width)<1&&Math.abs(boxes[0].height-boxes[1].height)<1);}
-  failEnd=true;await submitFeedback.click();await page.getByText('Synthetic save unavailable',{exact:true}).waitFor();
+  failEnd=true;await page.getByRole('button',{name:'Like',exact:true}).click();await page.getByText('Synthetic save unavailable',{exact:true}).waitFor();
   assert.equal(chat.conversation.status,'connected');assert.equal(await page.getByRole('button',{name:'Like',exact:true}).isEnabled(),true);
   assert.equal(await page.getByRole('textbox',{name:'Feedback comment',exact:true}).inputValue(),'  Synthetic helpful support  ');
   const endCount=requests.filter(row=>row.path.endsWith('/end')).length;holdEnd=true;
-  await submitFeedback.evaluate(button=>{button.click();button.click();});
+  await page.getByRole('button',{name:'Like',exact:true}).evaluate(button=>{button.click();button.click();});
   await page.waitForFunction(()=>document.querySelectorAll('.native-chat-rating button:disabled').length===2);
   while(!releaseEnd)await new Promise(resolve=>setTimeout(resolve,20));assert.equal(requests.filter(row=>row.path.endsWith('/end')).length,endCount+1);
   holdEnd=false;releaseEnd();await page.getByText('Thank you for your feedback. What would you like help with?',{exact:true}).waitFor();
@@ -211,8 +220,6 @@ const root=path.resolve(process.env.ALPHASTAR_SITE_TEST_ROOT||path.join(__dirnam
   await page.getByRole('button',{name:'Yes, connect me to support',exact:true}).click();await page.locator('.native-chat-composer').waitFor();
   const second=[...chats.values()][1];
   await page.getByRole('button',{name:'End conversation',exact:true}).click();await page.getByRole('button',{name:'Dislike',exact:true}).click();
-  assert.equal(await page.getByRole('textbox',{name:'Feedback comment',exact:true}).inputValue(),'');assert.equal(second.conversation.status,'waiting');
-  await page.getByRole('button',{name:'Submit feedback',exact:true}).click();
   await page.locator('#clinic-chat-topics').getByRole('button',{name:'Talk to Staff Support',exact:true}).waitFor();assert.equal(second.feedback.rating,'down');assert.equal(second.conversation.status,'ended');
   await openNewGuest();await page.getByRole('button',{name:'Yes, connect me to support',exact:true}).click();await page.locator('.native-chat-composer').waitFor();
   const third=[...chats.values()][2];
@@ -228,8 +235,6 @@ const root=path.resolve(process.env.ALPHASTAR_SITE_TEST_ROOT||path.join(__dirnam
     const currentChat=[...chats.values()].at(-1);
     await page.getByRole('button',{name:'End conversation',exact:true}).click();
     await page.getByText('Feedback is optional.',{exact:true}).waitFor();
-    await page.getByRole('button',{name:'Like',exact:true}).click();await page.getByRole('button',{name:'Like',exact:true}).click();
-    assert.equal(await page.getByRole('button',{name:'Like',exact:true}).getAttribute('aria-pressed'),'false');
     if(commentOnly)await page.getByRole('textbox',{name:'Feedback comment',exact:true}).fill('  Synthetic comment only  ');
     if(!commentOnly){
       failEnd=true;await page.getByRole('button',{name:'End conversation',exact:true}).click();await page.getByText('Synthetic save unavailable',{exact:true}).waitFor();

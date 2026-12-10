@@ -332,6 +332,7 @@
 
     const syncComposer = () => {
       send.disabled = busy || !input.value.trim();
+      window.setSiteActionLoading?.(send, busy && !pendingMenuSelection);
       input.style.height = 'auto';
       input.style.height = `${Math.min(88, Math.max(36, input.scrollHeight))}px`;
     };
@@ -514,10 +515,11 @@
       support.prepend(heading); support.append(consentLabel, status, open, back); topics.appendChild(support);
       support.addEventListener('submit', async event => {
         event.preventDefault(); if (open.disabled || !support.reportValidity()) return;
-        open.disabled = true; back.disabled = true; status.textContent = localized('Opening staff chat...', 'Binubuksan ang staff chat...');
+        open.disabled = true; back.disabled = true; status.textContent = '';
+        window.setSiteActionLoading?.(open, true);
         try { await window.AlphastarHumanChat.open({name:inputs.name.value, email:inputs.email.value, consent:consent.checked}); status.textContent = ''; }
         catch { status.textContent = localized('Unable to open staff chat. Retry or go back to use Messenger or email.', 'Hindi mabuksan ang staff chat. Subukan muli o bumalik para gamitin ang Messenger o email.'); }
-        finally { open.disabled = false; back.disabled = false; }
+        finally { open.disabled = false; back.disabled = false; window.setSiteActionLoading?.(open, false); }
       });
       revealMessage(support); inputs.name.focus();
     }
@@ -615,6 +617,10 @@
       copyStatus.className = 'clinic-chat-support-note';
       copyStatus.setAttribute('role', 'status');
       copy.addEventListener('click', async () => {
+        if (copy.disabled) return;
+        copy.disabled = true;
+        window.setSiteActionLoading?.(copy, true);
+        bindText(copyStatus, 'Copying message…', 'Kinokopya ang message…');
         try {
           if (!window.navigator?.clipboard?.writeText) throw new Error('Clipboard unavailable');
           await window.navigator.clipboard.writeText(draft.message);
@@ -623,6 +629,9 @@
           preview.focus({ preventScroll: true });
           preview.select();
           bindText(copyStatus, 'Message selected. Tap Copy on your device, then open Messenger.', 'Napili ang message. Pindutin ang Copy sa phone, tapos buksan ang Messenger.');
+        } finally {
+          copy.disabled = false;
+          window.setSiteActionLoading?.(copy, false);
         }
       });
       for (const [href, en, fil] of [[draft.emailHref, 'Open email draft', 'Buksan ang email draft'], [draft.messengerHref, 'Open Messenger', 'Buksan ang Messenger']]) {
@@ -734,6 +743,17 @@
     window.alphastarChat = Object.freeze({
       setLanguage(value) { setLanguage(value === 'tl' ? 'filipino' : 'english', true); },
       getLanguage: () => language === 'filipino' ? 'tl' : 'en',
+      showStaffSupport() {
+        window.clearTimeout(pendingTimer); busy = false; pendingMenuSelection = false;
+        archiveTopics('staff'); log.querySelectorAll('button').forEach(button => { button.disabled = true; });
+        previousTopic = 'staff'; activePrompt = undefined; unknownCount = 0;
+        input.value = ''; status.textContent = ''; status.classList.remove('is-typing');
+        log.setAttribute('aria-busy', 'false'); syncTypingIndicator();
+        const staffReply = answerFor('staff');
+        const reply = appendMessage('assistant', staffReply.text, { topic: 'staff', feedback: false });
+        renderTopics(staffReply.topics); syncComposer(); revealMessage(reply); refreshTimestamps();
+        topics.querySelector('button, a')?.focus({ preventScroll: true });
+      },
       showMainMenu({ feedback = true, ended = true } = {}) {
         window.clearTimeout(pendingTimer); busy = false; pendingMenuSelection = false;
         previousTopic = activePrompt = undefined; unknownCount = 0;

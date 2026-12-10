@@ -133,6 +133,8 @@
 .native-chat-message time { display: block; text-align: right; font-size: 10px; color: #617976; }
 .native-chat-status { margin: 0; padding: 4px 12px; color: #a33237; font-size: 12px; }
 .native-chat-status:empty { display: none; }
+.native-chat-progress { margin: 0; padding: 4px 12px; color: #0f766e; font-size: 12px; font-weight: 600; }
+.native-chat-progress:empty { display: none; }
 .native-chat-composer { display: flex; align-items: flex-end; gap: 8px; padding: 8px; border-top: 1px solid #d6e9e4; }
 .native-chat-composer[hidden], .native-chat-actions[hidden], .native-chat-feedback[hidden] { display: none; }
 .native-chat-composer textarea { min-width: 0; flex: 1; min-height: 44px; max-height: 100px; resize: vertical; border: 1px solid #d6e9e4; border-radius: 4px; padding: 10px; box-sizing: border-box; font: inherit; color: #153d37; }
@@ -144,6 +146,9 @@
 .clinic-chat-send { flex: 0 0 44px; width: 44px; height: 44px; display: grid; place-items: center; color: #0d847b; }
 .clinic-chat-send svg { width: 22px; height: 22px; }
 .clinic-chat-send:disabled { color: #a1adab; cursor: default; }
+.clinic-chat-send[data-site-loading] { color: #0d847b; cursor: progress; }
+.clinic-chat-send[data-site-loading] svg { display: none; }
+.clinic-chat-send[data-site-loading]::after { margin-inline-start: 0; }
 .clinic-chat :is(button, a, textarea, select, input):focus-visible { outline: 2px solid #0d847b; outline-offset: 2px; }
 .clinic-chat-header button:focus-visible { outline-color: #fff; outline-offset: -3px; }
 @keyframes clinic-message-in {
@@ -172,7 +177,7 @@
   .clinic-chat-typing, .clinic-chat-typing-dot { animation: none; }
   .clinic-chat-loading-line::before { width: 100%; animation: none; }
 }
-.native-chat-loading { display: grid; flex: 1; place-items: center; min-height: 120px; }
+.native-chat-loading { display: grid; flex: 1; place-content: center; justify-items: center; gap: 10px; min-height: 120px; color: #0f766e; font-size: 13px; font-weight: 600; }
 .native-chat-log[hidden], .native-staff-chat button[hidden] { display: none; }
 .native-staff-chat[hidden] { display: none; }
 .native-chat-feedback .native-chat-rating button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; min-width: 0; padding: 8px; font-size: 13px; border-radius: 12px; }

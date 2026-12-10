@@ -91,3 +91,10 @@ test('all security guides are bilingual public instructions, loaded before the f
     assert.doesNotMatch(guide.english + guide.tagalog, /\b\d{6}\b|otpauth:\/\//);
   }
 });
+
+test('Staff Support introduction has no Did this help feedback in either language', () => {
+  for(const language of ['english','filipino']){
+    const reply=flow.reply('staff',language);
+    assert.equal(reply.feedback,false);assert.ok(reply.topics.includes('human-chat'));assert.ok(reply.topics.includes('main-menu'));
+  }
+});

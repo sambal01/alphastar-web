@@ -11,6 +11,7 @@
     'hero.intro': 'Mabilis, maaasahan, at de-kalidad na serbisyong pangkalusugan na may malasakit sa iyo. Mula sa laboratory tests hanggang executive check-up, kasama mo kami sa bawat hakbang.',
     'download.heading': 'I-DOWNLOAD ANG APP', 'download.through': 'I-download gamit ang', 'download.for': 'I-download para sa',
     'download.ready': 'Pindutin ang I-download para sa Android para i-save ang APK. Buksan ang na-download na file para i-install ang Alphastar.',
+    'contact.mapLoading': 'Binubuksan ang mapa…',
     'download.guide': 'Paano i-download ang app',
     'download.openGuide': 'Buksan ang gabay na video',
     'download.loadingGuide': 'Inihahanda ang video…',

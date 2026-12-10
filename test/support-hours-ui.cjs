@@ -23,7 +23,11 @@ let server, browser;
     });
     const page = await context.newPage(), errors = [], requests = [];
     page.on('pageerror', error => errors.push(error.message));
-    const conversation = { id: 'a'.repeat(64), provider: 'alphastar', status: 'welcome', cycle: 1, visitorName: 'Synthetic Patient', updatedAt: '2026-11-10T00:00:00Z', before: '', messages: [{ id: 'saved', sender: 'system', text: 'Saved support conversation', time: '2026-11-10T00:00:00Z' }] };
+    const conversation = { id: 'a'.repeat(64), provider: 'alphastar', status: 'welcome', cycle: 1, visitorName: 'Synthetic Patient', updatedAt: '2026-11-10T00:00:00Z', before: '', messages: [
+      { id: 'saved', sender: 'system', text: 'Saved support conversation: 7:00 AM to 5:00 PM (Philippine time).', time: '2026-11-10T00:00:00Z' },
+      { id: 'saved-tagalog', sender: 'system', text: 'Available ang Staff Support, 7:00 AM–5:00 PM (oras sa Pilipinas).', time: '2026-11-10T00:00:01Z' },
+      { id: 'visitor-message', sender: 'visitor', text: 'My original words (Philippine time).', time: '2026-11-10T00:00:02Z' },
+    ] };
     await context.route('**/*', async route => {
       const url = new URL(route.request().url());
       if (url.pathname.includes('/api/support/chats')) {
@@ -50,12 +54,16 @@ let server, browser;
     assert.equal(await page.locator('#clinic-chat-input').inputValue(), 'Saved draft');
     await page.evaluate(() => window.AlphastarHumanChat.open({ name: 'Synthetic Patient', email: 'synthetic@example.test', consent: true }));
     await page.getByRole('button', { name: 'Yes, connect me to support', exact: true }).click();
+    for (const id of ['saved', 'saved-tagalog']) assert.doesNotMatch(await page.locator(`[data-message="${id}"] p`).innerText(), /Philippine time|oras sa Pilipinas/i);
+    assert.equal(await page.locator('[data-message="visitor-message"] p').innerText(), 'My original words (Philippine time).');
+    assert.match(conversation.messages[0].text, /Philippine time/, 'Stored transcript is not rewritten');
     const input = page.locator('.native-chat-composer textarea');
     await input.fill('A saved unsent draft');
     await page.evaluate(() => { window.__supportClock = Date.parse('2026-11-10T09:00:00Z'); });
     await page.locator('.native-chat-hours').waitFor();
     assert.match(await page.locator('.native-chat-hours').innerText(), /7:00 AM to 5:00 PM/);
-    assert.equal(await input.count(), 0);
+    assert.doesNotMatch(await page.locator('.native-chat-hours').innerText(), /Philippine time|oras sa Pilipinas/i);
+    assert.equal(await input.isVisible(), false, 'The saved draft stays hidden while staff support is closed');
     assert.match(await page.locator('.native-chat-log').innerText(), /Saved support conversation/);
     assert.equal(requests.some(url => url.endsWith('/messages')), false);
     await page.mouse.click(10, 10);

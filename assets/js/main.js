@@ -6,6 +6,12 @@ const OFFER_INTERVAL_MS = 10000;
 const siteText = (key, english, values = {}) => window.AlphastarSiteLanguage?.text(key, english, values)
   ?? english.replace(/\{(\w+)\}/g, (match, name) => values[name] ?? match);
 
+window.setSiteActionLoading = (control, loading) => {
+  if (!control) return;
+  control.toggleAttribute('data-site-loading', loading);
+  control.setAttribute('aria-busy', String(loading));
+};
+
 function formatClinicTime(totalMinutes) {
   const normalizedHour = Math.floor(totalMinutes / 60) % 24;
   const minutes = totalMinutes % 60;
@@ -191,6 +197,21 @@ function bindPlaceholderDownloads() {
       showSiteToast('The app download link is being prepared. Please ask clinic staff for the APK link.', 'download.missing');
     });
   });
+}
+
+function bindClinicMap() {
+  const map = document.querySelector('iframe[data-clinic-map]');
+  const status = document.querySelector('[data-clinic-map-loading]');
+  if (!map || !status) return;
+  const finish = () => {
+    map.setAttribute('aria-busy', 'false');
+    status.hidden = true;
+  };
+  map.addEventListener('load', finish, { once: true });
+  map.addEventListener('error', finish, { once: true });
+  status.hidden = false;
+  map.setAttribute('aria-busy', 'true');
+  map.src = map.dataset.clinicMap;
 }
 
 function getClinicDateParts() {
@@ -517,6 +538,7 @@ window.addEventListener('DOMContentLoaded', () => {
   syncNavbarHeightVariable();
   bindPlaceholderDownloads();
   initDownloadGuide();
+  bindClinicMap();
   refreshClinicTimeUI();
   initOfferCarousel();
   initRevealObserver();
