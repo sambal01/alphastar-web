@@ -4,11 +4,11 @@
   "package": "com.alphastar.mobile",
   "version": "1.0.99",
   "versionCode": 100,
-  "filename": "Alphastar-1.0.99-build100-signup-columns.apk",
-  "url": "https://github.com/sambal01/alphastar-web/releases/download/mobile-v1.0.99/Alphastar-1.0.99-build100-signup-columns.apk",
-  "sizeBytes": 100309733,
-  "sha256": "f83f88690b57de108fff22b1c965c5942eb2e2f28515d59e142cfa9bbe0378a4",
+  "filename": "Alphastar-1.0.99-build100-medical-form-fix.apk",
+  "url": "https://github.com/sambal01/alphastar-web/releases/download/mobile-v1.0.99/Alphastar-1.0.99-build100-medical-form-fix.apk",
+  "sizeBytes": 100310197,
+  "sha256": "7fc9c8c83a044152f88366b18d5ee34c80bcea09f5a3facbd102c3c883fd9189",
   "signingCertificateSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
   "testingBuild": true,
-  "note": "Create Account shows At least one special character and Passwords match in a right-hand column. The build also includes the signup recovery update."
+  "note": "SMAPE and MAPE use the clinic server directly for submission. The app keeps the draft when the server is unavailable."
 }
