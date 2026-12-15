@@ -2,13 +2,13 @@
   "name": "Alphastar",
   "platform": "android",
   "package": "com.alphastar.mobile",
-  "version": "1.0.99",
-  "versionCode": 100,
-  "filename": "Alphastar-1.0.99-build100-medical-form-fix.apk",
-  "url": "https://github.com/sambal01/alphastar-web/releases/download/mobile-v1.0.99/Alphastar-1.0.99-build100-medical-form-fix.apk",
-  "sizeBytes": 100310197,
-  "sha256": "7fc9c8c83a044152f88366b18d5ee34c80bcea09f5a3facbd102c3c883fd9189",
+  "version": "1.0.100",
+  "versionCode": 101,
+  "filename": "Alphastar-1.0.100-build101.apk",
+  "url": "https://github.com/sambal01/alphastar-web/releases/download/mobile-v1.0.100/Alphastar-1.0.100-build101.apk",
+  "sizeBytes": 100310405,
+  "sha256": "bb1adb0e6c12aea861646ff338413e9456742759507524ed8c42281d3207c601",
   "signingCertificateSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
   "testingBuild": true,
-  "note": "SMAPE and MAPE use the clinic server directly for submission. The app keeps the draft when the server is unavailable."
+  "note": "Patients can preview images and download images, PDFs, text files, spreadsheets, and other supported documents from Medical Records."
 }

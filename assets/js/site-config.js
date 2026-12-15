@@ -2,11 +2,11 @@ window.ALPHASTAR_WEBSITE_CONFIG = Object.freeze({
   siteName: 'Alphastar',
   siteUrl: 'https://alphastarkasiglahan.com/',
   apiBaseUrl: window.ALPHASTAR_API_BASE_URL || '',
-  androidApkUrl: window.ALPHASTAR_ANDROID_APK_URL || 'https://github.com/sambal01/alphastar-web/releases/download/mobile-v1.0.99/Alphastar-1.0.99-build100-medical-form-fix.apk',
+  androidApkUrl: window.ALPHASTAR_ANDROID_APK_URL || 'https://github.com/sambal01/alphastar-web/releases/download/mobile-v1.0.100/Alphastar-1.0.100-build101.apk',
   androidApkRelease: window.ALPHASTAR_ANDROID_APK_URL ? null : Object.freeze({
-    version: '1.0.99', build: 100, bytes: 100310197,
-    filename: 'Alphastar-1.0.99-build100-medical-form-fix.apk',
-    url: 'https://github.com/sambal01/alphastar-web/releases/download/mobile-v1.0.99/Alphastar-1.0.99-build100-medical-form-fix.apk', testing: true
+    version: '1.0.100', build: 101, bytes: 100310405,
+    filename: 'Alphastar-1.0.100-build101.apk',
+    url: 'https://github.com/sambal01/alphastar-web/releases/download/mobile-v1.0.100/Alphastar-1.0.100-build101.apk', testing: true
   }),
   firebase: {
     apiKey: 'AIzaSyDovlYRntcWR9RbPRVE3Bvtj_zxy14houI',
